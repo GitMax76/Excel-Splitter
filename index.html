@@ -1,548 +1,1678 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Excel Splitter — Dividi, Impagina ed Esporta i tuoi Excel</title>
-  
-  <!-- SEO & Social Meta Tags (WhatsApp, Telegram, Mail) -->
-  <meta name="description" content="Dividi i tuoi Excel in blocchi A4 pronti per la stampa, rimuovi le colonne superflue ed esporta in Excel, PDF o CSV. 100% locale e gratuito.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Excel Splitter — Dividi, Impagina ed Esporta i tuoi Excel">
-  <meta property="og:description" content="Dividi i tuoi Excel in blocchi A4 pronti per la stampa, rimuovi le colonne superflue ed esporta in Excel, PDF o CSV. 100% locale e gratuito.">
-  <meta property="og:image" content="https://gitmax76.github.io/Excel-Splitter/preview.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:url" content="https://gitmax76.github.io/Excel-Splitter/">
-  
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Excel Splitter — Dividi, Impagina ed Esporta i tuoi Excel">
-  <meta name="twitter:description" content="Dividi i tuoi Excel in blocchi A4 pronti per la stampa, rimuovi le colonne superflue ed esporta in Excel, PDF o CSV. 100% locale e gratuito.">
-  <meta name="twitter:image" content="https://gitmax76.github.io/Excel-Splitter/preview.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Splitter — Dividi, Impagina ed Esporta i tuoi Excel</title>
+    <meta name="description" content="Dividi i tuoi Excel in blocchi A4 pronti per la stampa, rimuovi le colonne superflue ed esporta in Excel, PDF o CSV. 100% gratuito e locale.">
+    <meta name="theme-color" content="#059669">
 
-  <!-- Favicon & Icone -->
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <meta name="theme-color" content="#10793f">
+    <!-- Favicon SVG integrata (visibile nella scheda del browser e nei preferiti) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Crect x='14' y='14' width='36' height='36' rx='6' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cline x1='14' y1='26' x2='50' y2='26' stroke='%23ffffff' stroke-width='3.5'/%3E%3Cline x1='14' y1='38' x2='50' y2='38' stroke='%23ffffff' stroke-width='3.5'/%3E%3Cline x1='28' y1='26' x2='28' y2='50' stroke='%23ffffff' stroke-width='3.5'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="https://gitmax76.github.io/Excel-Splitter/preview.png">
 
-  <style>
-    /* Tutto il codice CSS dell'applicazione */
-    :root {
-      --primary: #10793f;
-      --primary-dark: #0d6232;
-      --primary-light: #e6f4ea;
-      --bg: #f8fafc;
-      --text: #1e293b;
-      --border: #cbd5e1;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.5; padding: 20px; }
-    .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
-    header { text-align: center; margin-bottom: 30px; }
-    h1 { color: var(--primary); font-size: 2.2rem; font-weight: 800; margin-bottom: 8px; }
-    .subtitle { color: #64748b; font-size: 1.1rem; }
-    
-    /* Box di caricamento */
-    .upload-box { border: 2px dashed var(--border); padding: 40px; text-align: center; border-radius: 8px; cursor: pointer; transition: 0.2s; background: #faf8f5; margin-bottom: 25px; }
-    .upload-box:hover { border-color: var(--primary); background: #f0fdf4; }
-    
-    /* Configurazione ed Esclusioni */
-    .config-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px; }
-    @media (max-width: 768px) { .config-grid { grid-template-columns: 1fr; } }
-    .card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; background: #fff; }
-    .card-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 15px; color: var(--primary); display: flex; align-items: center; gap: 8px; }
-    
-    /* Label e input */
-    label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.95rem; }
-    .input-group { margin-bottom: 15px; }
-    input[type="number"], select, input[type="text"] { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 1rem; }
-    input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
-    
-    /* Preset dei bottoni */
-    .presets { display: flex; gap: 8px; margin-top: 8px; }
-    .preset-btn { flex: 1; padding: 8px; border: 1px solid var(--border); background: #fff; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: 0.15s; }
-    .preset-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
-    .preset-btn.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+    <!-- Open Graph / Anteprima link per WhatsApp, Email, Telegram, LinkedIn e Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:site_name" content="Excel Splitter">
+    <meta property="og:url" content="https://gitmax76.github.io/Excel-Splitter/">
+    <meta property="og:title" content="Excel Splitter — Dividi, Impagina ed Esporta i tuoi Excel">
+    <meta property="og:description" content="Dividi i tuoi Excel in blocchi A4 pronti per la stampa, rimuovi le colonne superflue ed esporta in Excel, PDF o CSV. 100% locale e gratuito.">
+    <meta property="og:image" content="https://gitmax76.github.io/Excel-Splitter/preview.png">
+    <meta property="og:image:secure_url" content="https://gitmax76.github.io/Excel-Splitter/preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Excel Splitter — Dividi, Impagina ed Esporta i tuoi Excel">
 
-    /* Selettore colonne */
-    .columns-container { max-height: 200px; overflow-y: auto; border: 1px solid #e2e8f0; padding: 12px; border-radius: 6px; background: #f8fafc; }
-    .col-item { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 4px; font-size: 0.9rem; }
-    .col-item:hover { background: #e2e8f0; }
-    .col-item input { transform: scale(1.15); cursor: pointer; }
-    .col-actions { display: flex; gap: 10px; margin-bottom: 10px; }
-    .action-link { font-size: 0.85rem; color: var(--primary); font-weight: 600; text-decoration: none; cursor: pointer; }
-    .action-link:hover { text-decoration: underline; }
+    <!-- Twitter / X Card (usata anche da diversi client mail e app di messaggistica) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Excel Splitter — Dividi, Impagina ed Esporta i tuoi Excel">
+    <meta name="twitter:description" content="Dividi i tuoi Excel in blocchi A4 pronti per la stampa, escludi colonne ed esporta in Excel, PDF o CSV. 100% locale.">
+    <meta name="twitter:image" content="https://gitmax76.github.io/Excel-Splitter/preview.png">
 
-    /* Preview visuale dell'operazione */
-    .summary-alert { background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d; padding: 15px; border-radius: 8px; margin-bottom: 25px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
-    .summary-alert.warning { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
-    
-    /* Bottoni di azione */
-    .btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 14px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: 0.2s; gap: 8px; text-decoration: none; }
-    .btn:hover { background: var(--primary-dark); }
-    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
-    
-    /* Download individuali */
-    .download-list { margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 20px; }
-    .download-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 8px; }
-    .download-item span { font-weight: 500; font-size: 0.9rem; }
-    .download-item a { color: var(--primary); font-weight: 700; text-decoration: none; font-size: 0.9rem; }
-    .download-item a:hover { text-decoration: underline; }
-    
-    /* Toast Notifiche */
-    #toastContainer { position: fixed; bottom: 20px; right: 20px; z-index: 1000; }
-    .toast { background: #334155; color: #fff; padding: 12px 24px; border-radius: 6px; box-shadow: 0 4px 6px rgb(0 0 0 / 0.1); margin-top: 8px; animation: slideIn 0.3s ease-out; font-weight: 500; font-size: 0.95rem; }
-    .toast.error { background: #ef4444; }
-    .toast.success { background: var(--primary); }
-    @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-  </style>
-  
-  <!-- Script esterni necessari (SheetJS, JSZip, PDF) -->
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf-autotable.min.js"></script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- SheetJS (xlsx) per leggere e scrivere file Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+    <!-- ExcelJS per stili tabella, testo a capo e impaginazione A4 Orizzontale reale -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+    <!-- jsPDF & AutoTable per esportazione diretta in PDF A4 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    <!-- JSZip per creare l'archivio ZIP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <!-- Lucide Icons per le icone moderne -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <h1>Excel Splitter</h1>
-      <p class="subtitle">Dividi, impagina ed esporta i tuoi fogli in blocchi A4 pronti alla stampa</p>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Navbar / Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-brand-600 text-white p-2 rounded-xl shadow-sm">
+                    <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg text-slate-900 leading-tight">Excel Splitter</h1>
+                    <p class="text-xs text-slate-500 hidden sm:block">100% Client-Side • Sicuro e Veloce</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Locale (Nessun upload)
+                </span>
+                <button id="openGithubModalBtn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors">
+                    <i data-lucide="github" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Pubblica su GitHub</span>
+                </button>
+            </div>
+        </div>
     </header>
 
-    <!-- Upload Area -->
-    <div class="upload-box" id="dropZone">
-      <p style="font-size: 1.5rem; font-weight: 700; color: var(--primary); margin-bottom: 8px;">Trascina qui il tuo file Excel o CSV</p>
-      <p style="color: #64748b;">oppure clicca per sfogliare i tuoi documenti</p>
-      <input type="file" id="fileInput" accept=".xlsx, .xls, .csv" style="display: none;">
-      <p id="fileNameDisplay" style="margin-top: 12px; font-weight: bold; color: #1e293b; display: none;"></p>
+    <!-- Contenitore Notifiche / Messaggi (Sostituisce alert) -->
+    <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+        <!-- Step 1: Area Caricamento File (Drag & Drop) -->
+        <section id="uploadSection" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10 transition-all">
+            <div id="dropZone" class="border-2 border-dashed border-slate-300 hover:border-brand-500 hover:bg-brand-50/40 rounded-2xl p-8 sm:p-12 text-center cursor-pointer transition-all group">
+                <input type="file" id="fileInput" accept=".xlsx,.xls,.csv,.ods" class="hidden">
+                <div class="w-16 h-16 bg-brand-100 text-brand-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-105 transition-transform">
+                    <i data-lucide="upload-cloud" class="w-8 h-8"></i>
+                </div>
+                <h2 class="text-xl font-semibold text-slate-900 mb-2">Trascina qui il tuo file Excel o CSV</h2>
+                <p class="text-sm text-slate-500 max-w-md mx-auto mb-6">
+                    Supporta formati <span class="font-medium text-slate-700">.xlsx, .xls, .csv</span>. I dati vengono elaborati interamente nel tuo browser senza mai lasciare il computer.
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button type="button" id="selectFileBtn" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-medium rounded-xl shadow-sm transition-colors inline-flex items-center gap-2">
+                        <i data-lucide="folder-open" class="w-4 h-4"></i>
+                        Scegli File dal PC
+                    </button>
+                    <button type="button" id="loadSampleBtn" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-xl transition-colors inline-flex items-center gap-2 text-sm">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+                        Prova con un file di esempio (120 righe)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 2: Configurazione & Anteprima (Nascosto finché non viene caricato un file) -->
+        <div id="workspaceSection" class="hidden space-y-6">
+            
+            <!-- Barra Riepilogo File Caricato -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div class="p-3 bg-emerald-50 text-brand-600 rounded-xl border border-emerald-100 shrink-0">
+                        <i data-lucide="file-check-2" class="w-6 h-6"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 id="fileNameDisplay" class="font-semibold text-slate-900 truncate">documento.xlsx</h3>
+                        <p id="fileStatsDisplay" class="text-xs sm:text-sm text-slate-500">0 righe totali • 0 colonne</p>
+                    </div>
+                </div>
+                <button id="resetFileBtn" class="px-3.5 py-2 text-sm font-medium text-slate-600 hover:text-red-600 hover:bg-red-50 rounded-xl border border-slate-200 transition-colors inline-flex items-center justify-center gap-2 shrink-0">
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                    Cambia file
+                </button>
+            </div>
+
+            <!-- Griglia Configurazione + Riepilogo Output -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Colonna Sinistra: Impostazioni di Divisione -->
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-6">
+                    <div class="flex items-center gap-2 border-b border-slate-100 pb-4">
+                        <i data-lucide="sliders-horizontal" class="w-5 h-5 text-brand-600"></i>
+                        <h3 class="font-semibold text-slate-900 text-lg">Impostazioni di Divisione</h3>
+                    </div>
+
+                    <!-- Selezione Foglio (visibile sempre, utile se ci sono più fogli) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="sheetSelect" class="block text-sm font-medium text-slate-700 mb-1.5">Foglio sorgente da dividere</label>
+                            <select id="sheetSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="outputFormatSelect" class="block text-sm font-medium text-slate-700 mb-1.5">Formato di esportazione</label>
+                            <select id="outputFormatSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+                                <option value="multi_xlsx" selected>File Excel separati in ZIP (.xlsx)</option>
+                                <option value="multi_pdf">File PDF separati in ZIP (.pdf)</option>
+                                <option value="single_workbook_sheets">Unico Excel multi-foglio (.xlsx)</option>
+                                <option value="multi_csv">File CSV separati in ZIP (.csv)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Calibrazione Pagina di Stampa (A4) -->
+                    <div class="bg-amber-50/70 rounded-xl p-4 border border-amber-200/80 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="printer" class="w-4 h-4 text-amber-700"></i>
+                                <span class="text-sm font-semibold text-slate-900">Calibrazione Pagina di Stampa (A4)</span>
+                            </div>
+                            <span id="totalPrintPagesBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                                Totale stimato: 0 pagine di stampa
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            <div>
+                                <label for="rowsPerPrintPageInput" class="block text-xs font-medium text-slate-700 mb-1">
+                                    Righe visuali per 1 pagina A4 (stima altezze)
+                                </label>
+                                <div class="flex items-center gap-2">
+                                    <input type="number" id="rowsPerPrintPageInput" min="1" value="34" class="w-24 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-center font-bold text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+                                    <span class="text-xs text-slate-500">righe / pag. A4</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="printOrientationSelect" class="block text-xs font-medium text-slate-700 mb-1">
+                                    Orientamento stampa A4
+                                </label>
+                                <select id="printOrientationSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+                                    <option value="landscape" selected>Orizzontale (A4 Landscape — consigliato)</option>
+                                    <option value="portrait">Verticale (A4 Portrait)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Layout Tabella & Spaziatura Adattiva -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-amber-200/60">
+                            <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white/80 border border-amber-200/80 cursor-pointer select-none">
+                                <input type="checkbox" id="smartTableLayoutCheck" checked class="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer">
+                                <div>
+                                    <span class="block text-xs font-semibold text-slate-900">Layout Tabella & Colonne Adattive</span>
+                                    <span class="block text-[11px] text-slate-500">Numeri su 1 riga, testo largo a capo, intestazioni ripetute</span>
+                                </div>
+                            </label>
+
+                            <div>
+                                <label for="wideTextColWidthInput" class="block text-xs font-medium text-slate-700 mb-1">
+                                    Larghezza min. colonne testo lungo (es. Oggetto)
+                                </label>
+                                <div class="flex items-center gap-2">
+                                    <input type="number" id="wideTextColWidthInput" min="40" max="180" value="115" class="w-24 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-center font-bold text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+                                    <span class="text-xs text-slate-500">caratteri / riga</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-600 leading-relaxed">
+                            Le colonne numeriche/codici ricevono solo lo <strong>stretto necessario</strong> con margine minimo, lasciando automaticamente tutto lo spazio del foglio A4 alle colonne descrittive (es. <em>Oggetto</em>) con <strong>testo a capo</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Modalità di Split: Pagine di stampa per volta -->
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Come vuoi suddividere le pagine di stampa?</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-1.5 bg-slate-100 rounded-xl">
+                            <button type="button" id="modeRowsBtn" class="py-2.5 px-3 rounded-lg text-sm font-semibold bg-white text-brand-700 shadow-sm transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="file-stack" class="w-4 h-4"></i>
+                                Pagine di stampa per volta (es. 50)
+                            </button>
+                            <button type="button" id="modePartsBtn" class="py-2.5 px-3 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="layers" class="w-4 h-4"></i>
+                                Numero fisso di blocchi totali
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Controllo Numerico + Preset Rapidi (5, 10, 20, 50 pagine di stampa) -->
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <label id="splitValueLabel" for="splitValueInput" class="text-sm font-medium text-slate-800">
+                                Quante pagine di stampa per volta?
+                            </label>
+                            <div class="flex items-center gap-2">
+                                <input type="number" id="splitValueInput" min="1" value="50" class="w-28 rounded-xl border border-slate-300 bg-white px-3 py-2 text-center font-bold text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+                                <span id="splitValueUnit" class="text-sm text-slate-500 font-medium">pagine / blocco</span>
+                            </div>
+                        </div>
+
+                        <!-- Spiegazione dinamica immediata -->
+                        <div id="splitFormulaHint" class="text-xs font-medium text-brand-800 bg-brand-50 border border-brand-200/80 rounded-lg px-3 py-2">
+                            Con 50 pagine di stampa per volta otterrai 1 blocco.
+                        </div>
+
+                        <!-- Preset Rapidi -->
+                        <div class="pt-1">
+                            <span class="text-xs font-medium text-slate-500 block mb-2">Pagine di stampa per volta (5 - 10 - 20 - 50):</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" data-preset="5" class="preset-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:border-brand-500 hover:text-brand-600 transition-colors">5 pag.</button>
+                                <button type="button" data-preset="10" class="preset-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:border-brand-500 hover:text-brand-600 transition-colors">10 pag.</button>
+                                <button type="button" data-preset="20" class="preset-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:border-brand-500 hover:text-brand-600 transition-colors">20 pag.</button>
+                                <button type="button" data-preset="50" class="preset-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 border border-brand-600 text-white transition-colors">50 pag.</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Opzione Intestazione e Prefisso Nome -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                        <div class="p-3 rounded-xl border border-slate-200 bg-white space-y-2.5">
+                            <div class="flex items-start gap-3">
+                                <input type="checkbox" id="keepHeaderCheck" checked class="mt-1 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer">
+                                <label for="keepHeaderCheck" class="cursor-pointer select-none">
+                                    <span class="block text-sm font-medium text-slate-900">Intestazione tabella ripetuta</span>
+                                    <span class="block text-xs text-slate-500">Salta eventuali righe titolo iniziali e ripeti l'intestazione su ogni blocco</span>
+                                </label>
+                            </div>
+                            <div id="headerRowSelectorWrapper" class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                                <label for="headerRowNumberInput" class="text-xs font-medium text-slate-700">
+                                    Riga intestazione tabella:
+                                </label>
+                                <div class="flex items-center gap-1.5">
+                                    <input type="number" id="headerRowNumberInput" min="1" value="1" class="w-16 rounded-lg border border-slate-300 bg-slate-50 px-2 py-1 text-center text-xs font-bold text-slate-900 focus:border-brand-500 focus:outline-none">
+                                    <span id="skippedTopRowsHint" class="text-[11px] text-amber-700 font-medium"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="prefixInput" class="block text-xs font-medium text-slate-600 mb-1">Prefisso nome fogli/file generati</label>
+                            <div class="flex items-center">
+                                <input type="text" id="prefixInput" value="documento_parte" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+                                <span id="prefixSuffixHint" class="ml-2 text-xs text-slate-400 font-mono shrink-0">_1.xlsx</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonna Destra: Riepilogo Calcolo & Azione di Download -->
+                <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2 border-b border-slate-100 pb-4">
+                            <i data-lucide="calculator" class="w-5 h-5 text-brand-600"></i>
+                            <h3 class="font-semibold text-slate-900 text-lg">Riepilogo Risultato</h3>
+                        </div>
+
+                        <!-- KPI Cards -->
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div class="p-3.5 rounded-xl bg-brand-50 border border-brand-100">
+                                <span class="text-[11px] font-medium text-brand-700 block">Blocchi / File</span>
+                                <span id="summaryFilesCount" class="text-2xl font-bold text-brand-900 mt-1 block">0</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200/70">
+                                <span class="text-[11px] font-medium text-amber-800 block">Pag. stampa / Blocco</span>
+                                <span id="summaryRowsPerFile" class="text-2xl font-bold text-amber-950 mt-1 block">0</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <span class="text-[11px] font-medium text-slate-500 block">Colonne incluse</span>
+                                <span id="summaryColsCount" class="text-2xl font-bold text-slate-800 mt-1 block">0/0</span>
+                            </div>
+                        </div>
+
+                        <!-- Lista anteprima dei blocchi che verranno creati -->
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-2">
+                                <span>Anteprima suddivisione:</span>
+                                <span id="summaryHeaderNote" class="text-brand-600">+ riga intestazione</span>
+                            </div>
+                            <div id="chunksPreviewList" class="max-h-48 overflow-y-auto space-y-1.5 pr-1 text-xs">
+                                <!-- Popolato via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pulsante Principale Genera e Scarica -->
+                    <div class="space-y-2.5 pt-2 border-t border-slate-100">
+                        <div id="excludedColsSummaryBox" class="hidden text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></div>
+                        <button type="button" id="generateBtn" class="w-full py-3.5 px-5 bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-semibold rounded-xl shadow-md shadow-brand-600/20 transition-all flex items-center justify-center gap-2.5 text-base disabled:opacity-60 disabled:cursor-not-allowed">
+                            <i data-lucide="download" class="w-5 h-5"></i>
+                            <span id="generateBtnText">Scarica File</span>
+                        </button>
+                        <p class="text-center text-xs text-slate-400">
+                            Generazione istantanea direttamente nel browser
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selezione / Esclusione Colonne -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="p-2 rounded-xl bg-brand-50 text-brand-600 border border-brand-100">
+                            <i data-lucide="columns-3" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2.5 flex-wrap">
+                                <h3 class="font-semibold text-slate-900 text-base sm:text-lg">Selezione Colonne da Includere</h3>
+                                <span id="columnsCounterBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                    0 di 0 colonne selezionate
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-0.5">Deseleziona le colonne che vuoi escludere dai fogli/file esportati.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" id="selectAllColsBtn" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+                            Seleziona tutte
+                        </button>
+                        <button type="button" id="deselectAllColsBtn" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-red-50 hover:text-red-600 text-slate-700 transition-colors">
+                            Deseleziona tutte
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Griglia Card Colonne -->
+                <div id="columnsSelectorGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 max-h-60 overflow-y-auto pr-1">
+                    <!-- Popolato dinamicamente via JS -->
+                </div>
+            </section>
+
+            <!-- Sezione Risultati Singoli (Appare dopo la generazione se ci sono più file) -->
+            <section id="generatedFilesSection" class="hidden bg-white rounded-2xl shadow-sm border border-emerald-200 p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-slate-900">File pronti per il download!</h3>
+                            <p class="text-xs text-slate-500">Puoi scaricare l'archivio ZIP completo oppure i singoli file uno per uno.</p>
+                        </div>
+                    </div>
+                    <button type="button" id="reDownloadZipBtn" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium rounded-xl inline-flex items-center justify-center gap-2 transition-colors">
+                        <i data-lucide="archive" class="w-4 h-4"></i>
+                        Scarica di nuovo ZIP
+                    </button>
+                </div>
+                <div id="individualFilesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 max-h-64 overflow-y-auto pr-1">
+                    <!-- Popolato via JS -->
+                </div>
+            </section>
+
+            <!-- Anteprima Tabella Dati Caricati -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50/70">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="table" class="w-4 h-4 text-slate-500"></i>
+                        <h3 class="font-semibold text-sm text-slate-800">Anteprima Dati Sorgente (prime 15 righe)</h3>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer select-none">
+                            <input type="checkbox" id="hideExcludedInPreviewCheck" class="rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+                            Nascondi colonne escluse nell'anteprima
+                        </label>
+                        <span id="previewBadge" class="text-xs font-medium text-slate-500 bg-white px-2.5 py-1 rounded-md border border-slate-200">
+                            Foglio attivo
+                        </span>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead id="previewTableHead" class="bg-slate-100 text-slate-700 font-semibold border-b border-slate-200">
+                        </thead>
+                        <tbody id="previewTableBody" class="divide-y divide-slate-100 text-slate-600">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>Excel Splitter • Elaborazione 100% locale tramite SheetJS, ExcelJS, jsPDF & JSZip.</p>
+            <p>Pronto per il deploy statico su GitHub Pages.</p>
+        </div>
+    </footer>
+
+    <!-- Modal Istruzioni GitHub Pages -->
+    <div id="githubModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="github" class="w-5 h-5 text-slate-900"></i>
+                    <h3 class="font-bold text-slate-900">Come aggiornare su GitHub Pages</h3>
+                </div>
+                <button id="closeGithubModalBtn" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-3 text-sm text-slate-600">
+                <p>Il tuo applicativo è composto solo da <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs font-bold text-brand-700">index.html</code> e dall'immagine <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs font-bold text-brand-700">preview.png</code>.</p>
+                <ol class="list-decimal list-inside space-y-2 text-slate-700">
+                    <li>Apri il repository <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">Excel-Splitter</code> su GitHub.</li>
+                    <li>Clicca su <strong>Add file &rarr; Upload files</strong> e trascina il file aggiornato.</li>
+                    <li>Premi <strong>Commit changes</strong> e attendi ~30 secondi per l'aggiornamento online.</li>
+                </ol>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end">
+                <button id="okGithubModalBtn" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium rounded-xl transition-colors">
+                    Chiudi
+                </button>
+            </div>
+        </div>
     </div>
 
-    <!-- Sezione configurazione (appare se c'è un file) -->
-    <div id="settingsSection" style="display: none;">
-      <div class="config-grid">
-        <!-- 1. Opzioni di Divisione -->
-        <div class="card">
-          <div class="card-title">⚙️ Impostazioni di Divisione</div>
-          
-          <div class="input-group">
-            <label for="headerRow">Riga intestazione tabella:</label>
-            <input type="number" id="headerRow" value="1" min="1">
-            <p style="font-size:0.8rem; color:#64748b; margin-top:4px;">Il sistema scarta le righe titolo o le note iniziali per identificare l'intestazione.</p>
-          </div>
+    <!-- Logica Applicativa JavaScript -->
+    <script>
+        // Inizializza le icone Lucide
+        lucide.createIcons();
 
-          <div class="input-group" style="margin-top: 15px;">
-            <label>Suddividi ogni:</label>
-            <div style="display: flex; gap: 8px;">
-              <input type="number" id="splitValue" value="50" min="1" style="width: 100px;">
-              <select id="splitType">
-                <option value="pages" selected>Pagine di stampa (A4 Orizzontale)</option>
-                <option value="rows">Righe di dati</option>
-              </select>
-            </div>
-            <div class="presets" id="presetsContainer">
-              <button class="preset-btn" data-val="5">5</button>
-              <button class="preset-btn" data-val="10">10</button>
-              <button class="preset-btn" data-val="20">20</button>
-              <button class="preset-btn active" data-val="50">50</button>
-              <button class="preset-btn" data-val="100">100</button>
-            </div>
-          </div>
+        // Stato globale dell'applicazione
+        const appState = {
+            workbook: null,               // Oggetto workbook SheetJS
+            fileName: '',                 // Nome originale senza estensione
+            currentSheetName: '',         // Nome foglio selezionato
+            rawRows: [],                  // Array bidimensionale di tutte le righe del foglio
+            totalCols: 0,                 // Numero massimo di colonne rilevate
+            headerRowIndex: 0,            // Indice 0-based della riga di intestazione (es. 2 = Riga 3)
+            selectedColIndices: [],       // Indici (0-based) delle colonne selezionate per l'esportazione
+            hideExcludedInPreview: false, // Toggle per nascondere o mostrare barrate le colonne escluse
+            rowsPerPrintPage: 34,         // Capacità righe visuali (15pt) in 1 pagina di stampa A4 Orizzontale
+            printOrientation: 'landscape',// Default A4 Orizzontale
+            smartTableLayout: true,       // Stile tabella + larghezze adattive (numeri 1 riga, testo lungo a capo)
+            wideTextColWidth: 115,        // Larghezza target per colonne testo lungo (es. Oggetto) su A4 Orizzontale
+            splitMode: 'rows',            // 'rows' (N pagine di stampa per volta) | 'parts' (N blocchi totali)
+            splitValue: 50,               // Valore numerico inserito (sincronizzato con l'input HTML = 50)
+            keepHeader: true,             // Mantieni prima riga su ogni blocco e in testa ad ogni pagina di stampa
+            outputFormat: 'multi_xlsx',   // 'multi_xlsx' | 'multi_pdf' | 'single_workbook_sheets' | 'multi_csv'
+            prefix: 'documento_parte',
+            generatedFiles: [],           // Array di { name, blob, rowsCount, pagesCount }
+            lastZipBlob: null
+        };
 
-          <div class="input-group">
-            <label for="rowsPerPage">Stima di righe per pagina A4:</label>
-            <input type="number" id="rowsPerPage" value="28" min="5" max="100">
-            <p style="font-size:0.8rem; color:#64748b; margin-top:4px;">Consigliato: 28 righe (con Oggetto a più righe) o fino a 42 (righe sottili).</p>
-          </div>
-        </div>
+        // Riferimenti DOM
+        const dom = {
+            dropZone: document.getElementById('dropZone'),
+            fileInput: document.getElementById('fileInput'),
+            selectFileBtn: document.getElementById('selectFileBtn'),
+            loadSampleBtn: document.getElementById('loadSampleBtn'),
+            uploadSection: document.getElementById('uploadSection'),
+            workspaceSection: document.getElementById('workspaceSection'),
+            fileNameDisplay: document.getElementById('fileNameDisplay'),
+            fileStatsDisplay: document.getElementById('fileStatsDisplay'),
+            resetFileBtn: document.getElementById('resetFileBtn'),
+            sheetSelect: document.getElementById('sheetSelect'),
+            outputFormatSelect: document.getElementById('outputFormatSelect'),
+            rowsPerPrintPageInput: document.getElementById('rowsPerPrintPageInput'),
+            printOrientationSelect: document.getElementById('printOrientationSelect'),
+            smartTableLayoutCheck: document.getElementById('smartTableLayoutCheck'),
+            wideTextColWidthInput: document.getElementById('wideTextColWidthInput'),
+            totalPrintPagesBadge: document.getElementById('totalPrintPagesBadge'),
+            modeRowsBtn: document.getElementById('modeRowsBtn'),
+            modePartsBtn: document.getElementById('modePartsBtn'),
+            splitValueLabel: document.getElementById('splitValueLabel'),
+            splitValueInput: document.getElementById('splitValueInput'),
+            splitValueUnit: document.getElementById('splitValueUnit'),
+            splitFormulaHint: document.getElementById('splitFormulaHint'),
+            presetBtns: document.querySelectorAll('.preset-btn'),
+            keepHeaderCheck: document.getElementById('keepHeaderCheck'),
+            headerRowSelectorWrapper: document.getElementById('headerRowSelectorWrapper'),
+            headerRowNumberInput: document.getElementById('headerRowNumberInput'),
+            skippedTopRowsHint: document.getElementById('skippedTopRowsHint'),
+            prefixInput: document.getElementById('prefixInput'),
+            prefixSuffixHint: document.getElementById('prefixSuffixHint'),
+            summaryFilesCount: document.getElementById('summaryFilesCount'),
+            summaryRowsPerFile: document.getElementById('summaryRowsPerFile'),
+            summaryColsCount: document.getElementById('summaryColsCount'),
+            summaryHeaderNote: document.getElementById('summaryHeaderNote'),
+            chunksPreviewList: document.getElementById('chunksPreviewList'),
+            columnsCounterBadge: document.getElementById('columnsCounterBadge'),
+            columnsSelectorGrid: document.getElementById('columnsSelectorGrid'),
+            selectAllColsBtn: document.getElementById('selectAllColsBtn'),
+            deselectAllColsBtn: document.getElementById('deselectAllColsBtn'),
+            hideExcludedInPreviewCheck: document.getElementById('hideExcludedInPreviewCheck'),
+            excludedColsSummaryBox: document.getElementById('excludedColsSummaryBox'),
+            generateBtn: document.getElementById('generateBtn'),
+            generateBtnText: document.getElementById('generateBtnText'),
+            generatedFilesSection: document.getElementById('generatedFilesSection'),
+            individualFilesGrid: document.getElementById('individualFilesGrid'),
+            reDownloadZipBtn: document.getElementById('reDownloadZipBtn'),
+            previewTableHead: document.getElementById('previewTableHead'),
+            previewTableBody: document.getElementById('previewTableBody'),
+            previewBadge: document.getElementById('previewBadge'),
+            toastContainer: document.getElementById('toastContainer'),
+            githubModal: document.getElementById('githubModal'),
+            openGithubModalBtn: document.getElementById('openGithubModalBtn'),
+            closeGithubModalBtn: document.getElementById('closeGithubModalBtn'),
+            okGithubModalBtn: document.getElementById('okGithubModalBtn')
+        };
 
-        <!-- 2. Selezione Colonne & Formati -->
-        <div class="card">
-          <div class="card-title">📋 Selezione Colonne & Formati</div>
-          <div class="col-actions">
-            <span class="action-link" id="selAllCols">Seleziona tutte</span>
-            <span style="color:#cbd5e1;">|</span>
-            <span class="action-link" id="deselAllCols">Escludi tutte</span>
-          </div>
-          <div class="columns-container" id="columnsList">
-            <!-- Popolato via JS -->
-          </div>
-          
-          <div class="input-group" style="margin-top:20px;">
-            <label for="outputFormat">Salva come:</label>
-            <select id="outputFormat">
-              <option value="excel_zip" selected>File Excel separati in ZIP (.xlsx)</option>
-              <option value="pdf_zip">File PDF separati in ZIP (.pdf)</option>
-              <option value="csv_zip">File CSV separati in ZIP (.csv)</option>
-              <option value="single_workbook_sheets">Unico file Excel con più fogli (.xlsx)</option>
-            </select>
-          </div>
-        </div>
-      </div>
+        // Rileva automaticamente la vera riga di intestazione della tabella saltando eventuali titoli introduttivi (es. Riga 1-2)
+        function detectHeaderRowIndex(rows) {
+            if (!rows || rows.length === 0) return 0;
+            const scanLimit = Math.min(rows.length, 15);
+            let bestRowIdx = 0;
+            let bestScore = -1;
 
-      <!-- Live summary -->
-      <div id="summaryBox" class="summary-alert" style="display: none;"></div>
+            for (let r = 0; r < scanLimit; r++) {
+                const row = rows[r] || [];
+                const nonEmptyCells = row.filter(c => c !== null && c !== undefined && String(c).trim() !== '');
+                if (nonEmptyCells.length < 2) continue;
 
-      <button id="generateBtn" class="btn">🚀 Genera ed Esporta</button>
+                const labelLikeCount = nonEmptyCells.filter(c => {
+                    const s = String(c).trim();
+                    return isNaN(Number(s.replace(',', '.'))) && s.length <= 45;
+                }).length;
 
-      <!-- Download dei blocchi -->
-      <div id="downloadSection" class="download-list" style="display: none;">
-        <h3 style="margin-bottom:12px; font-size:1.1rem; color:#1e293b;">💾 File Generati singolarmente:</h3>
-        <div id="individualDownloads"></div>
-      </div>
-    </div>
-  </div>
+                const nextRow = rows[r + 1] || [];
+                const nextNonEmpty = nextRow.filter(c => c !== null && c !== undefined && String(c).trim() !== '').length;
+                const score = nonEmptyCells.length * 2 + labelLikeCount * 1.5 + (nextNonEmpty >= 2 ? 2 : 0) - r * 0.1;
 
-  <div id="toastContainer"></div>
-
-  <script>
-    /* Tutto il codice JavaScript dell'applicazione */
-    let rawData = null;
-    let originalHeaders = [];
-    let detectedHeaderRowIdx = 0;
-    let dataSheet = null;
-
-    const dom = {
-      dropZone: document.getElementById('dropZone'),
-      fileInput: document.getElementById('fileInput'),
-      fileNameDisplay: document.getElementById('fileNameDisplay'),
-      settingsSection: document.getElementById('settingsSection'),
-      headerRow: document.getElementById('headerRow'),
-      splitValue: document.getElementById('splitValue'),
-      splitType: document.getElementById('splitType'),
-      presetsContainer: document.getElementById('presetsContainer'),
-      rowsPerPage: document.getElementById('rowsPerPage'),
-      columnsList: document.getElementById('columnsList'),
-      selAllCols: document.getElementById('selAllCols'),
-      deselAllCols: document.getElementById('deselAllCols'),
-      outputFormat: document.getElementById('outputFormat'),
-      summaryBox: document.getElementById('summaryBox'),
-      generateBtn: document.getElementById('generateBtn'),
-      downloadSection: document.getElementById('downloadSection'),
-      individualDownloads: document.getElementById('individualDownloads')
-    };
-
-    // UI Toast
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      toast.className = `toast ${type}`;
-      toast.textContent = message;
-      container.appendChild(toast);
-      setTimeout(() => toast.remove(), 4000);
-    }
-
-    // Drag and Drop & Sfoglia
-    dom.dropZone.addEventListener('click', () => dom.fileInput.click());
-    dom.dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dom.dropZone.style.borderColor = 'var(--primary)'; });
-    dom.dropZone.addEventListener('dragleave', () => dom.dropZone.style.borderColor = 'var(--border)');
-    dom.dropZone.addEventListener('drop', (e) => { e.preventDefault(); handleFiles(e.dataTransfer.files); });
-    dom.fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
-
-    function handleFiles(files) {
-      if (files.length === 0) return;
-      const file = files[0];
-      dom.fileNameDisplay.textContent = `File caricato: ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
-      dom.fileNameDisplay.style.display = 'block';
-      
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const data = new Uint8Array(e.target.result);
-          const workbook = XLSX.read(data, {type: 'array', cellDates: true, raw: true});
-          const firstSheetName = workbook.SheetNames[0];
-          dataSheet = workbook.Sheets[firstSheetName];
-          rawData = XLSX.utils.sheet_to_json(dataSheet, {header: 1, defval: ""});
-          
-          if (rawData.length === 0) {
-            showToast("Il file caricato sembra vuoto", "error");
-            return;
-          }
-          autoDetectHeader();
-        } catch (err) {
-          showToast("Errore di caricamento o file corrotto", "error");
-          console.error(err);
-        }
-      };
-      reader.readAsArrayBuffer(file);
-    }
-
-    function autoDetectHeader() {
-      // Scansiona le prime 15 righe per trovare quella con più contenuto o chiavi comuni
-      let bestRowIdx = 0;
-      let maxCols = 0;
-      for (let r = 0; r < Math.min(15, rawData.length); r++) {
-        const nonEmpty = rawData[r].filter(c => c !== null && c !== undefined && String(c).trim() !== "").length;
-        if (nonEmpty > maxCols) {
-          maxCols = nonEmpty;
-          bestRowIdx = r;
-        }
-      }
-      detectedHeaderRowIdx = bestRowIdx;
-      dom.headerRow.value = detectedHeaderRowIdx + 1;
-      analyzeDataAndBuildInterface();
-    }
-
-    function analyzeDataAndBuildInterface() {
-      detectedHeaderRowIdx = Math.max(0, parseInt(dom.headerRow.value, 10) - 1);
-      originalHeaders = rawData[detectedHeaderRowIdx] || [];
-      
-      // Se non ci sono intestazioni, usa segnaposto
-      if (originalHeaders.length === 0) {
-        originalHeaders = Array.from({length: rawData[0].length}, (_, i) => `Colonna ${i + 1}`);
-      }
-
-      dom.columnsList.innerHTML = '';
-      originalHeaders.forEach((h, idx) => {
-        const text = h ? String(h).trim() : `Senza nome (${idx + 1})`;
-        const item = document.createElement('div');
-        item.className = 'col-item';
-        item.innerHTML = `
-          <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-            <input type="checkbox" checked value="${idx}">
-            <strong>${getExcelColLetter(idx)}</strong> - ${text}
-          </label>
-        `;
-        dom.columnsList.appendChild(item);
-      });
-
-      dom.settingsSection.style.display = 'block';
-      updateSummary();
-    }
-
-    function getExcelColLetter(colIdx) {
-      let temp = colIdx;
-      let letter = "";
-      while (temp >= 0) {
-        letter = String.fromCharCode((temp % 26) + 65) + letter;
-        temp = Math.floor(temp / 26) - 1;
-      }
-      return letter;
-    }
-
-    // Listener di modifica
-    [dom.headerRow, dom.splitValue, dom.splitType, dom.rowsPerPage, dom.outputFormat].forEach(el => {
-      el.addEventListener('change', updateSummary);
-    });
-    dom.headerRow.addEventListener('input', analyzeDataAndBuildInterface);
-    dom.splitValue.addEventListener('input', updateSummary);
-
-    // Preset
-    dom.presetsContainer.addEventListener('click', (e) => {
-      if (e.target.classList.contains('preset-btn')) {
-        Array.from(dom.presetsContainer.children).forEach(b => b.classList.remove('active'));
-        e.target.classList.add('active');
-        dom.splitValue.value = e.target.dataset.val;
-        updateSummary();
-      }
-    });
-
-    // Seleziona/deseleziona tutte
-    dom.selAllCols.addEventListener('click', () => {
-      dom.columnsList.querySelectorAll('input').forEach(i => i.checked = true);
-      updateSummary();
-    });
-    dom.deselAllCols.addEventListener('click', () => {
-      dom.columnsList.querySelectorAll('input').forEach(i => i.checked = false);
-      updateSummary();
-    });
-    dom.columnsList.addEventListener('change', updateSummary);
-
-    function getSelectedCols() {
-      return Array.from(dom.columnsList.querySelectorAll('input:checked')).map(i => parseInt(i.value, 10));
-    }
-
-    function updateSummary() {
-      if (!rawData) return;
-      const dataRowsCount = rawData.length - (detectedHeaderRowIdx + 1);
-      if (dataRowsCount <= 0) {
-        dom.summaryBox.className = 'summary-alert warning';
-        dom.summaryBox.textContent = '⚠️ Errore: non ci sono righe dati sotto la riga di intestazione.';
-        dom.summaryBox.style.display = 'flex';
-        dom.generateBtn.disabled = true;
-        return;
-      }
-
-      const selected = getSelectedCols();
-      if (selected.length === 0) {
-        dom.summaryBox.className = 'summary-alert warning';
-        dom.summaryBox.textContent = '⚠️ Errore: devi selezionare almeno una colonna da includere.';
-        dom.summaryBox.style.display = 'flex';
-        dom.generateBtn.disabled = true;
-        return;
-      }
-
-      const rowsPerPage = parseInt(dom.rowsPerPage.value, 10) || 28;
-      const splitValue = parseInt(dom.splitValue.value, 10) || 1;
-      const isPages = dom.splitType.value === 'pages';
-
-      let limit, wordPlural;
-      if (isPages) {
-        limit = splitValue * rowsPerPage;
-        wordPlural = `${splitValue} pagine A4 (~${limit} righe)`;
-      } else {
-        limit = splitValue;
-        wordPlural = `${splitValue} righe dati`;
-      }
-
-      const totalBlocks = Math.ceil(dataRowsCount / limit);
-      dom.summaryBox.className = 'summary-alert';
-      dom.summaryBox.style.display = 'flex';
-      dom.summaryBox.innerHTML = `
-        ℹ️ Il file contiene <strong>${dataRowsCount} righe</strong> utili. <br>
-        Dividendole per <strong>${wordPlural}</strong>, genereremo <strong>${totalBlocks} file/fogli separati</strong>.<br>
-        Esclusione attiva: <strong>${originalHeaders.length - selected.length} colonne</strong> saranno ignorate.
-      `;
-      dom.generateBtn.disabled = false;
-    }
-
-    // Elaborazione
-    dom.generateBtn.addEventListener('click', async () => {
-      dom.generateBtn.disabled = true;
-      dom.generateBtn.textContent = 'Elaborazione in corso...';
-      dom.downloadSection.style.display = 'none';
-      dom.individualDownloads.innerHTML = '';
-
-      try {
-        const selectedCols = getSelectedCols();
-        const rowsPerPage = parseInt(dom.rowsPerPage.value, 10) || 28;
-        const splitValue = parseInt(dom.splitValue.value, 10) || 1;
-        const isPages = dom.splitType.value === 'pages';
-        const limit = isPages ? splitValue * rowsPerPage : splitValue;
-        const format = dom.outputFormat.value;
-
-        const dataRows = rawData.slice(detectedHeaderRowIdx + 1);
-        const headerData = rawData[detectedHeaderRowIdx];
-        const subHeaders = selectedCols.map(idx => headerData[idx] || `Colonna ${idx + 1}`);
-
-        // Dividi le righe in gruppi
-        const chunks = [];
-        for (let i = 0; i < dataRows.length; i += limit) {
-          const chunkRows = dataRows.slice(i, i + limit).map(row => {
-            return selectedCols.map(idx => row[idx] !== undefined ? row[idx] : "");
-          });
-          chunks.push(chunkRows);
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestRowIdx = r;
+                }
+            }
+            return bestRowIdx;
         }
 
-        const baseName = dom.fileNameDisplay.textContent.split(': ')[1].replace(/\.[^/.]+$/, "");
-        const zip = new JSZip();
-        const fileList = [];
+        // Restituisce le righe effettive della tabella partendo dalla riga di intestazione rilevata/selezionata
+        function getEffectiveTableRows() {
+            if (!appState.rawRows || appState.rawRows.length === 0) return [];
+            const startIdx = appState.keepHeader
+                ? Math.max(0, Math.min(appState.headerRowIndex, appState.rawRows.length - 1))
+                : 0;
+            return appState.rawRows.slice(startIdx);
+        }
 
-        for (let idx = 0; idx < chunks.length; idx++) {
-          const numLabel = String(idx + 1).padStart(3, '0');
-          const isSingle = chunks.length === 1;
-          const chunkFilename = isSingle ? `${baseName}` : `${baseName}_parte_${numLabel}`;
-          
-          if (format === 'excel_zip') {
+        // Converte un indice di colonna 0-based nella lettera Excel (es. 0 -> A, 26 -> AA)
+        function getExcelColumnLetter(colIndex) {
+            let letter = '';
+            let n = colIndex;
+            while (n >= 0) {
+                letter = String.fromCharCode((n % 26) + 65) + letter;
+                n = Math.floor(n / 26) - 1;
+            }
+            return letter;
+        }
+
+        // Analizza le colonne per dare lo stretto necessario a numeri/codici e tutto lo spazio residuo A4 alle colonne testo lungo (es. Oggetto)
+        function analyzeColumnsProfile(aoaData) {
+            if (!aoaData || aoaData.length === 0) return [];
+            const colCount = aoaData.reduce((max, row) => Math.max(max, row.length), 0);
+            const hasHeader = appState.keepHeader && aoaData.length > 1;
+            const startRow = hasHeader ? 1 : 0;
+            const minWideTarget = Math.max(40, parseInt(appState.wideTextColWidth, 10) || 115);
+
+            const a4CharBudget = appState.printOrientation === 'landscape' ? 152 : 102;
+
+            const profiles = [];
+            for (let c = 0; c < colCount; c++) {
+                const headerText = hasHeader && aoaData[0][c] !== undefined ? String(aoaData[0][c]).trim() : '';
+                const lengths = [];
+                let numericOrCodeCount = 0;
+
+                for (let r = startRow; r < aoaData.length; r++) {
+                    const val = aoaData[r][c];
+                    if (val !== null && val !== undefined && String(val).trim() !== '') {
+                        const str = String(val).trim();
+                        const len = str.length;
+                        lengths.push(len);
+                        if (typeof val === 'number' || /^[\d.,€$%\-\/\s:;()_+#]+$/.test(str) || len <= 22) {
+                            numericOrCodeCount++;
+                        }
+                    }
+                }
+
+                lengths.sort((a, b) => a - b);
+                const nonEmptyCount = lengths.length;
+                const p95Len = nonEmptyCount > 0 ? lengths[Math.min(nonEmptyCount - 1, Math.floor(nonEmptyCount * 0.95))] : 0;
+
+                const isNumericOrCompact = nonEmptyCount > 0 && (numericOrCodeCount / nonEmptyCount) >= 0.8 && p95Len <= 24;
+                const isWideText = !isNumericOrCompact && p95Len > 24;
+
+                let width;
+                if (isNumericOrCompact) {
+                    const minForContent = p95Len + 2.2;
+                    const minForHeader = headerText.length > 0 ? headerText.length + 4.2 : 0;
+                    width = Math.max(minForContent, minForHeader, 8);
+                } else if (isWideText) {
+                    width = minWideTarget;
+                } else {
+                    width = Math.min(Math.max(p95Len + 2.5, headerText.length + 4, 10), 28);
+                }
+
+                profiles.push({
+                    index: c,
+                    header: headerText,
+                    isNumeric: isNumericOrCompact,
+                    isWideText: isWideText,
+                    p95Len: p95Len,
+                    width: Math.round(width * 10) / 10
+                });
+            }
+
+            const wideCols = profiles.filter(p => p.isWideText);
+            if (wideCols.length > 0) {
+                const fixedWidthSum = profiles
+                    .filter(p => !p.isWideText)
+                    .reduce((sum, p) => sum + p.width, 0);
+                const availableForWide = Math.max(minWideTarget * wideCols.length, a4CharBudget - fixedWidthSum);
+                const widthPerWideCol = Math.round((availableForWide / wideCols.length) * 10) / 10;
+
+                wideCols.forEach(p => {
+                    p.width = Math.max(minWideTarget, widthPerWideCol);
+                });
+            }
+
+            return profiles;
+        }
+
+        // Stima quante righe visuali (in altezza standard) occupa una singola riga dati considerando il testo a capo
+        function estimateRowVisualLines(row, colProfiles) {
+            if (!appState.smartTableLayout || !colProfiles || colProfiles.length === 0) return 1;
+            let maxWrappedLines = 1;
+            for (let c = 0; c < colProfiles.length; c++) {
+                const prof = colProfiles[c];
+                const val = row[c];
+                if (val !== null && val !== undefined) {
+                    const str = String(val).trim();
+                    if (str.length > 0) {
+                        if (prof.isNumeric && str.length <= prof.width - 1) continue;
+                        const explicitNewlines = str.split(/\r?\n/);
+                        const effectiveWidth = Math.max(8, prof.width - 2);
+                        let linesForCell = 0;
+                        for (const line of explicitNewlines) {
+                            linesForCell += Math.max(1, Math.ceil(line.length / effectiveWidth));
+                        }
+                        if (linesForCell > maxWrappedLines) maxWrappedLines = linesForCell;
+                    }
+                }
+            }
+            return maxWrappedLines;
+        }
+
+        // Gestione Modal GitHub
+        dom.openGithubModalBtn.addEventListener('click', () => dom.githubModal.classList.remove('hidden'));
+        dom.closeGithubModalBtn.addEventListener('click', () => dom.githubModal.classList.add('hidden'));
+        dom.okGithubModalBtn.addEventListener('click', () => dom.githubModal.classList.add('hidden'));
+        dom.githubModal.addEventListener('click', (e) => {
+            if (e.target === dom.githubModal) dom.githubModal.classList.add('hidden');
+        });
+
+        // Gestione Drag & Drop e selezione file
+        dom.selectFileBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dom.fileInput.click();
+        });
+
+        dom.dropZone.addEventListener('click', () => dom.fileInput.click());
+
+        dom.dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dom.dropZone.classList.add('border-brand-500', 'bg-brand-50/70');
+        });
+
+        dom.dropZone.addEventListener('dragleave', () => {
+            dom.dropZone.classList.remove('border-brand-500', 'bg-brand-50/70');
+        });
+
+        dom.dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dom.dropZone.classList.remove('border-brand-500', 'bg-brand-50/70');
+            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                handleFileUpload(e.dataTransfer.files[0]);
+            }
+        });
+
+        dom.fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files.length > 0) {
+                handleFileUpload(e.target.files[0]);
+            }
+        });
+
+        // Genera file di esempio in memoria per test immediati
+        dom.loadSampleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const sampleData = [
+                ['Protocollo', 'Oggetto della determinazione / descrizione estesa', 'Ufficio', 'Data', 'Importo (€)', 'Stato']
+            ];
+            const oggetti = [
+                'Affidamento diretto fornitura materiale informatico e postazioni di lavoro per gli uffici amministrativi sede centrale',
+                'Liquidazione fattura relativa al servizio di manutenzione ordinaria impianti termici ed elettrici periodo trimestrale',
+                'Approvazione preventivo e impegno di spesa per rinnovo licenze software gestionali e sicurezza informatica',
+                'Determina a contrarre per servizio di pulizia e sanificazione locali comunali anno corrente'
+            ];
+            const uffici = ['Affari Generali', 'Ragioneria', 'Lavori Pubblici', 'Servizi Sociali', 'Ufficio Tecnico'];
+            for (let i = 1; i <= 120; i++) {
+                sampleData.push([
+                    `DET-${2026}-${String(i).padStart(4, '0')}`,
+                    `${oggetti[i % oggetti.length]} — Pratica n. ${i}`,
+                    uffici[i % uffici.length],
+                    `${String((i % 28) + 1).padStart(2, '0')}/05/2026`,
+                    Number((Math.random() * 4500 + 250).toFixed(2)),
+                    i % 3 === 0 ? 'Esecutiva' : 'Pubblicata'
+                ]);
+            }
             const wb = XLSX.utils.book_new();
-            const ws = XLSX.utils.aoa_to_sheet([subHeaders, ...chunks[idx]]);
-            
-            // Layout Orizzontale & Stile
-            ws['!pageSetup'] = { orientation: 'landscape', paperSize: 9 };
-            ws['!printOptions'] = { gridLines: true };
-            
-            // AutoWidth per XLSX
-            const wcols = selectedCols.map((colIdx, idxSel) => {
-              let maxLen = String(subHeaders[idxSel]).length;
-              chunks[idx].forEach(row => { maxLen = Math.max(maxLen, String(row[idxSel]).length); });
-              return { wch: maxLen > 40 ? 40 : Math.max(maxLen + 3, 10) };
+            const ws = XLSX.utils.aoa_to_sheet(sampleData);
+            XLSX.utils.book_append_sheet(wb, ws, 'Registro_Determine');
+            loadWorkbookIntoState(wb, 'esportazione_esempio_2026');
+            showToast('File di esempio (120 record con descrizioni lunghe) caricato!', 'success');
+        });
+
+        // Lettura del file caricato tramite FileReader + SheetJS
+        function handleFileUpload(file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    const baseName = file.name.replace(/\.[^/.]+$/, '');
+                    loadWorkbookIntoState(workbook, baseName);
+                    showToast(`File "${file.name}" caricato con successo!`, 'success');
+                } catch (err) {
+                    console.error(err);
+                    showToast('Errore nella lettura del file. Verifica che sia un Excel o CSV valido.', 'error');
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        // Inizializza stato e interfaccia dal Workbook caricato
+        function loadWorkbookIntoState(workbook, baseName) {
+            appState.workbook = workbook;
+            appState.fileName = baseName;
+            appState.prefix = `${baseName}_parte`;
+            dom.prefixInput.value = appState.prefix;
+            dom.fileNameDisplay.textContent = baseName;
+
+            dom.sheetSelect.innerHTML = '';
+            workbook.SheetNames.forEach((name) => {
+                const opt = document.createElement('option');
+                opt.value = name;
+                opt.textContent = name;
+                dom.sheetSelect.appendChild(opt);
             });
-            ws['!cols'] = wcols;
 
-            XLSX.utils.book_append_sheet(wb, ws, `Pag_${idx + 1}`);
-            const excelBuffer = XLSX.write(wb, {bookType: 'xlsx', type: 'array'});
-            zip.file(`${chunkFilename}.xlsx`, excelBuffer);
-            fileList.push({ name: `${chunkFilename}.xlsx`, data: excelBuffer, type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+            dom.uploadSection.classList.add('hidden');
+            dom.workspaceSection.classList.remove('hidden');
+            dom.generatedFilesSection.classList.add('hidden');
 
-          } else if (format === 'csv_zip') {
-            const ws = XLSX.utils.aoa_to_sheet([subHeaders, ...chunks[idx]]);
-            const csvData = XLSX.utils.sheet_to_csv(ws);
-            zip.file(`${chunkFilename}.csv`, csvData);
-            fileList.push({ name: `${chunkFilename}.csv`, data: csvData, type: 'text/csv' });
+            loadSheetData(workbook.SheetNames[0]);
+        }
 
-          } else if (format === 'pdf_zip') {
+        // Carica le righe di un singolo foglio e inizializza il selettore colonne
+        function loadSheetData(sheetName) {
+            appState.currentSheetName = sheetName;
+            const worksheet = appState.workbook.Sheets[sheetName];
+            const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
+
+            while (rows.length > 0 && rows[rows.length - 1].every(cell => cell === '' || cell === null || cell === undefined)) {
+                rows.pop();
+            }
+
+            appState.rawRows = rows;
+            appState.totalCols = rows.reduce((max, r) => Math.max(max, r.length), 0);
+            appState.headerRowIndex = detectHeaderRowIndex(rows);
+            appState.selectedColIndices = Array.from({ length: appState.totalCols }, (_, i) => i);
+
+            dom.headerRowNumberInput.max = Math.max(1, rows.length);
+            dom.headerRowNumberInput.value = appState.headerRowIndex + 1;
+            updateHeaderStatsUI();
+
+            renderColumnsSelector();
+            renderPreviewTable();
+            recalculateSplit();
+        }
+
+        // Aggiorna testi informativi relativi alla riga di intestazione e alle righe titolo scartate
+        function updateHeaderStatsUI() {
+            const effectiveRows = getEffectiveTableRows();
+            const dataCount = appState.keepHeader && effectiveRows.length > 0
+                ? Math.max(0, effectiveRows.length - 1)
+                : effectiveRows.length;
+            const skippedTop = appState.keepHeader ? appState.headerRowIndex : 0;
+
+            dom.fileStatsDisplay.textContent = `${dataCount} righe dati • ${appState.totalCols} colonne • Foglio: "${appState.currentSheetName}"`;
+            dom.previewBadge.textContent = skippedTop > 0
+                ? `Foglio: ${appState.currentSheetName} (intestazione alla riga ${skippedTop + 1})`
+                : `Foglio: ${appState.currentSheetName}`;
+
+            dom.headerRowSelectorWrapper.classList.toggle('hidden', !appState.keepHeader);
+            dom.skippedTopRowsHint.textContent = skippedTop > 0
+                ? `(salta prime ${skippedTop} ${skippedTop === 1 ? 'riga' : 'righe'})`
+                : '';
+        }
+
+        // Renderizza le card di selezione/esclusione delle singole colonne
+        function renderColumnsSelector() {
+            const effectiveRows = getEffectiveTableRows();
+            const maxCols = appState.totalCols;
+            const selectedSet = new Set(appState.selectedColIndices);
+            const hasHeader = appState.keepHeader && effectiveRows.length > 0;
+
+            dom.columnsCounterBadge.textContent = `${selectedSet.size} di ${maxCols} colonne selezionate`;
+            dom.columnsSelectorGrid.innerHTML = '';
+
+            for (let c = 0; c < maxCols; c++) {
+                const isSelected = selectedSet.has(c);
+                const colLetter = getExcelColumnLetter(c);
+                const headerName = hasHeader && effectiveRows[0][c] !== undefined && String(effectiveRows[0][c]).trim() !== ''
+                    ? String(effectiveRows[0][c]).trim()
+                    : `Colonna ${colLetter}`;
+
+                const sampleRowIdx = hasHeader ? 1 : 0;
+                const sampleVal = effectiveRows[sampleRowIdx] && effectiveRows[sampleRowIdx][c] !== undefined && String(effectiveRows[sampleRowIdx][c]).trim() !== ''
+                    ? String(effectiveRows[sampleRowIdx][c]).trim()
+                    : '—';
+
+                const label = document.createElement('label');
+                label.className = `flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-all select-none ${
+                    isSelected
+                        ? 'bg-emerald-50/40 border-emerald-200 hover:border-brand-500'
+                        : 'bg-slate-50 border-slate-200 opacity-65 hover:opacity-100'
+                }`;
+
+                label.innerHTML = `
+                    <input type="checkbox" data-col-idx="${c}" ${isSelected ? 'checked' : ''} class="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5">
+                            <span class="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold ${
+                                isSelected ? 'bg-brand-100 text-brand-800' : 'bg-slate-200 text-slate-600'
+                            }">${colLetter}</span>
+                            <span class="text-xs font-semibold text-slate-800 truncate ${!isSelected ? 'line-through text-slate-400' : ''}">${headerName}</span>
+                        </div>
+                        <div class="text-[11px] text-slate-400 truncate mt-0.5">Es: ${sampleVal}</div>
+                    </div>
+                `;
+
+                const checkbox = label.querySelector('input[type="checkbox"]');
+                checkbox.addEventListener('change', (e) => {
+                    const idx = parseInt(e.target.dataset.colIdx, 10);
+                    if (e.target.checked) {
+                        if (!appState.selectedColIndices.includes(idx)) {
+                            appState.selectedColIndices.push(idx);
+                            appState.selectedColIndices.sort((a, b) => a - b);
+                        }
+                    } else {
+                        appState.selectedColIndices = appState.selectedColIndices.filter(i => i !== idx);
+                    }
+                    renderColumnsSelector();
+                    renderPreviewTable();
+                    recalculateSplit();
+                });
+
+                dom.columnsSelectorGrid.appendChild(label);
+            }
+        }
+
+        // Calcola i blocchi (chunks) in base alle PAGINE DI STAMPA REALI (pesando le righe a capo)
+        function computeChunks() {
+            const effectiveRows = getEffectiveTableRows();
+            const selectedIndices = [...appState.selectedColIndices].sort((a, b) => a - b);
+            if (!effectiveRows || effectiveRows.length === 0 || selectedIndices.length === 0) return [];
+
+            const filteredRows = effectiveRows.map(r => filterRowBySelectedColumns(r, selectedIndices));
+            const hasHeader = appState.keepHeader && filteredRows.length > 1;
+            const headerRow = hasHeader ? filteredRows[0] : null;
+            const dataRows = hasHeader ? filteredRows.slice(1) : filteredRows.slice();
+
+            if (dataRows.length === 0) {
+                return headerRow ? [[headerRow]] : [];
+            }
+
+            const colProfiles = analyzeColumnsProfile(filteredRows);
+            const rowWeights = dataRows.map(r => estimateRowVisualLines(r, colProfiles));
+            const totalVisualLines = rowWeights.reduce((acc, w) => acc + w, 0);
+
+            const visualCapacityPerPage = Math.max(1, parseInt(appState.rowsPerPrintPage, 10) || 34);
+            const effectivePageCapacity = hasHeader ? Math.max(1, visualCapacityPerPage - 1.5) : visualCapacityPerPage;
+            const totalPrintPages = Math.max(1, Math.ceil(totalVisualLines / effectivePageCapacity));
+            const val = Math.max(1, parseInt(appState.splitValue, 10) || 1);
+
+            let pagesPerChunk = val;
+            if (appState.splitMode === 'parts') {
+                const targetBlocks = Math.min(val, totalPrintPages);
+                pagesPerChunk = Math.ceil(totalPrintPages / targetBlocks);
+            }
+
+            const maxVisualLinesPerChunk = pagesPerChunk * effectivePageCapacity;
+
+            const chunks = [];
+            let currentSlice = [];
+            let currentVisualLines = 0;
+
+            for (let i = 0; i < dataRows.length; i++) {
+                const w = rowWeights[i];
+                if (currentSlice.length > 0 && (currentVisualLines + w) > maxVisualLinesPerChunk) {
+                    chunks.push(headerRow ? [headerRow, ...currentSlice] : currentSlice);
+                    currentSlice = [dataRows[i]];
+                    currentVisualLines = w;
+                } else {
+                    currentSlice.push(dataRows[i]);
+                    currentVisualLines += w;
+                }
+            }
+
+            if (currentSlice.length > 0) {
+                chunks.push(headerRow ? [headerRow, ...currentSlice] : currentSlice);
+            }
+
+            return chunks;
+        }
+
+        // Aggiorna la UI del riepilogo in tempo reale ragionando in Pagine di Stampa reali
+        function recalculateSplit() {
+            const chunks = computeChunks();
+            const totalFiles = chunks.length;
+            const selectedIndices = [...appState.selectedColIndices].sort((a, b) => a - b);
+            const effectiveRows = getEffectiveTableRows();
+            const filteredRows = selectedIndices.length > 0
+                ? effectiveRows.map(r => filterRowBySelectedColumns(r, selectedIndices))
+                : [];
+            const hasHeader = appState.keepHeader && filteredRows.length > 1;
+            const dataRows = hasHeader ? filteredRows.slice(1) : filteredRows;
+            const totalDataRows = dataRows.length;
+
+            const colProfiles = analyzeColumnsProfile(filteredRows);
+            const totalVisualLines = dataRows.reduce((acc, r) => acc + estimateRowVisualLines(r, colProfiles), 0);
+            const visualCapacityPerPage = Math.max(1, parseInt(appState.rowsPerPrintPage, 10) || 34);
+            const effectivePageCapacity = hasHeader ? Math.max(1, visualCapacityPerPage - 1.5) : visualCapacityPerPage;
+            const totalPrintPages = totalDataRows > 0 ? Math.max(1, Math.ceil(totalVisualLines / effectivePageCapacity)) : 0;
+
+            const selectedColsCount = selectedIndices.length;
+            const inputVal = Math.max(1, parseInt(appState.splitValue, 10) || 1);
+
+            dom.totalPrintPagesBadge.textContent = `Totale stimato: ${totalPrintPages} ${totalPrintPages === 1 ? 'pagina' : 'pagine'} di stampa`;
+            dom.summaryFilesCount.textContent = totalFiles;
+            dom.summaryColsCount.textContent = `${selectedColsCount}/${appState.totalCols}`;
+
+            const excludedNames = [];
+            for (let c = 0; c < appState.totalCols; c++) {
+                if (!selectedIndices.includes(c)) {
+                    const colLetter = getExcelColumnLetter(c);
+                    const hName = hasHeader && effectiveRows[0][c] !== undefined && String(effectiveRows[0][c]).trim() !== ''
+                        ? String(effectiveRows[0][c]).trim()
+                        : `Colonna ${colLetter}`;
+                    excludedNames.push(`${colLetter} (${hName})`);
+                }
+            }
+            if (excludedNames.length > 0) {
+                dom.excludedColsSummaryBox.classList.remove('hidden');
+                dom.excludedColsSummaryBox.textContent = `Colonne escluse dall'esportazione: ${excludedNames.join(', ')}`;
+            } else {
+                dom.excludedColsSummaryBox.classList.add('hidden');
+            }
+
+            const getChunkPages = (chunk) => {
+                const cData = hasHeader ? chunk.slice(1) : chunk;
+                const cLines = cData.reduce((acc, r) => acc + estimateRowVisualLines(r, colProfiles), 0);
+                return Math.max(1, Math.ceil(cLines / effectivePageCapacity));
+            };
+
+            if (totalFiles > 0) {
+                dom.summaryRowsPerFile.textContent = getChunkPages(chunks[0]);
+            } else {
+                dom.summaryRowsPerFile.textContent = '0';
+            }
+
+            if (appState.splitMode === 'rows') {
+                dom.splitFormulaHint.innerHTML = `Stima <strong>${totalPrintPages} pagine A4</strong> (${totalDataRows} record): dividendole <strong>${inputVal} pagine per volta</strong> otterrai <strong>${totalFiles} ${totalFiles === 1 ? 'file/blocco' : 'file/blocchi'}</strong> da circa <strong>${inputVal} pag.</strong> ciascuno.`;
+            } else {
+                const pagesPerBlock = totalFiles > 0 ? Math.ceil(totalPrintPages / totalFiles) : 0;
+                dom.splitFormulaHint.innerHTML = `Stima <strong>${totalPrintPages} pagine A4</strong>: dividendole in <strong>${inputVal} blocchi</strong> avrai circa <strong>${pagesPerBlock} pagine di stampa</strong> per blocco.`;
+            }
+
+            dom.summaryHeaderNote.textContent = hasHeader ? '+ intestazione ripetuta su ogni pag.' : 'Senza intestazione ripetuta';
+
+            if (appState.outputFormat === 'single_workbook_sheets') {
+                dom.prefixSuffixHint.textContent = '_multifoglio.xlsx';
+            } else if (appState.outputFormat === 'multi_pdf') {
+                dom.prefixSuffixHint.textContent = '_1.pdf';
+            } else if (appState.outputFormat === 'multi_csv') {
+                dom.prefixSuffixHint.textContent = '_1.csv';
+            } else {
+                dom.prefixSuffixHint.textContent = '_1.xlsx';
+            }
+
+            if (selectedColsCount === 0) {
+                dom.generateBtnText.textContent = 'Seleziona almeno 1 colonna';
+            } else if (appState.outputFormat === 'single_workbook_sheets') {
+                dom.generateBtnText.textContent = `Scarica Excel Unico (${totalFiles} fogli)`;
+            } else if (totalFiles === 1) {
+                const singleExt = appState.outputFormat === 'multi_pdf'
+                    ? '.pdf'
+                    : (appState.outputFormat === 'multi_csv' ? '.csv' : '.xlsx');
+                dom.generateBtnText.textContent = `Scarica File (${singleExt})`;
+            } else if (appState.outputFormat === 'multi_pdf') {
+                dom.generateBtnText.textContent = `Scarica ${totalFiles} PDF in ZIP (.zip)`;
+            } else {
+                dom.generateBtnText.textContent = `Scarica ${totalFiles} File in ZIP (.zip)`;
+            }
+
+            dom.chunksPreviewList.innerHTML = '';
+            const maxPreviewItems = 30;
+            const ext = appState.outputFormat === 'multi_pdf'
+                ? 'pdf'
+                : (appState.outputFormat === 'multi_csv' ? 'csv' : 'xlsx');
+            const prefix = (dom.prefixInput.value || 'parte').trim();
+            let runningPage = 1;
+
+            chunks.slice(0, maxPreviewItems).forEach((chunk, idx) => {
+                const dataCount = hasHeader ? chunk.length - 1 : chunk.length;
+                const chunkPages = getChunkPages(chunk);
+                const startPage = runningPage;
+                const endPage = Math.min(totalPrintPages, startPage + chunkPages - 1);
+                runningPage = endPage + 1;
+
+                const item = document.createElement('div');
+                item.className = 'flex items-center justify-between px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/70 text-slate-700';
+                const labelName = appState.outputFormat === 'single_workbook_sheets'
+                    ? `Foglio: Parte_${idx + 1}`
+                    : `${prefix}_${idx + 1}.${ext}`;
+                item.innerHTML = `
+                    <span class="font-medium truncate pr-2">${labelName}</span>
+                    <span class="text-slate-600 font-medium shrink-0">Pag. ${startPage}–${endPage} (~${chunkPages} pag. • ${dataCount} righe)</span>
+                `;
+                dom.chunksPreviewList.appendChild(item);
+            });
+
+            if (chunks.length > maxPreviewItems) {
+                const more = document.createElement('div');
+                more.className = 'text-center text-slate-400 py-1 italic';
+                more.textContent = `... e altri ${chunks.length - maxPreviewItems} elementi`;
+                dom.chunksPreviewList.appendChild(more);
+            }
+        }
+
+        // Event Listeners sui controlli
+        dom.sheetSelect.addEventListener('change', (e) => loadSheetData(e.target.value));
+
+        dom.rowsPerPrintPageInput.addEventListener('input', (e) => {
+            appState.rowsPerPrintPage = Math.max(1, parseInt(e.target.value, 10) || 1);
+            recalculateSplit();
+        });
+
+        dom.printOrientationSelect.addEventListener('change', (e) => {
+            appState.printOrientation = e.target.value;
+            const suggestedRows = e.target.value === 'landscape' ? 34 : 46;
+            appState.rowsPerPrintPage = suggestedRows;
+            dom.rowsPerPrintPageInput.value = suggestedRows;
+            recalculateSplit();
+        });
+
+        dom.smartTableLayoutCheck.addEventListener('change', (e) => {
+            appState.smartTableLayout = e.target.checked;
+            recalculateSplit();
+        });
+
+        dom.wideTextColWidthInput.addEventListener('input', (e) => {
+            appState.wideTextColWidth = Math.max(40, parseInt(e.target.value, 10) || 115);
+            recalculateSplit();
+        });
+
+        dom.resetFileBtn.addEventListener('click', () => {
+            dom.fileInput.value = '';
+            dom.workspaceSection.classList.add('hidden');
+            dom.generatedFilesSection.classList.add('hidden');
+            dom.uploadSection.classList.remove('hidden');
+        });
+
+        dom.outputFormatSelect.addEventListener('change', (e) => {
+            appState.outputFormat = e.target.value;
+            recalculateSplit();
+        });
+
+        dom.modeRowsBtn.addEventListener('click', () => {
+            appState.splitMode = 'rows';
+            dom.modeRowsBtn.className = 'py-2.5 px-3 rounded-lg text-sm font-semibold bg-white text-brand-700 shadow-sm transition-all flex items-center justify-center gap-2';
+            dom.modePartsBtn.className = 'py-2.5 px-3 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-2';
+            dom.splitValueLabel.textContent = 'Quante pagine di stampa per volta?';
+            dom.splitValueUnit.textContent = 'pagine / blocco';
+            recalculateSplit();
+        });
+
+        dom.modePartsBtn.addEventListener('click', () => {
+            appState.splitMode = 'parts';
+            dom.modePartsBtn.className = 'py-2.5 px-3 rounded-lg text-sm font-semibold bg-white text-brand-700 shadow-sm transition-all flex items-center justify-center gap-2';
+            dom.modeRowsBtn.className = 'py-2.5 px-3 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-2';
+            dom.splitValueLabel.textContent = 'In quanti blocchi totali vuoi dividere?';
+            dom.splitValueUnit.textContent = 'blocchi totali';
+            recalculateSplit();
+        });
+
+        dom.splitValueInput.addEventListener('input', (e) => {
+            appState.splitValue = Math.max(1, parseInt(e.target.value, 10) || 1);
+            updatePresetButtonsUI();
+            recalculateSplit();
+        });
+
+        dom.presetBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const val = parseInt(btn.dataset.preset, 10);
+                appState.splitValue = val;
+                dom.splitValueInput.value = val;
+                updatePresetButtonsUI();
+                recalculateSplit();
+            });
+        });
+
+        function updatePresetButtonsUI() {
+            dom.presetBtns.forEach(btn => {
+                const val = parseInt(btn.dataset.preset, 10);
+                if (val === appState.splitValue) {
+                    btn.className = 'preset-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 border border-brand-600 text-white transition-colors';
+                } else {
+                    btn.className = 'preset-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:border-brand-500 hover:text-brand-600 transition-colors';
+                }
+            });
+        }
+
+        dom.keepHeaderCheck.addEventListener('change', (e) => {
+            appState.keepHeader = e.target.checked;
+            updateHeaderStatsUI();
+            renderColumnsSelector();
+            renderPreviewTable();
+            recalculateSplit();
+        });
+
+        dom.headerRowNumberInput.addEventListener('input', (e) => {
+            const maxRow = Math.max(1, appState.rawRows.length);
+            const rowNum = Math.min(maxRow, Math.max(1, parseInt(e.target.value, 10) || 1));
+            appState.headerRowIndex = rowNum - 1;
+            updateHeaderStatsUI();
+            renderColumnsSelector();
+            renderPreviewTable();
+            recalculateSplit();
+        });
+
+        dom.prefixInput.addEventListener('input', (e) => {
+            appState.prefix = e.target.value;
+            recalculateSplit();
+        });
+
+        dom.selectAllColsBtn.addEventListener('click', () => {
+            appState.selectedColIndices = Array.from({ length: appState.totalCols }, (_, i) => i);
+            renderColumnsSelector();
+            renderPreviewTable();
+            recalculateSplit();
+        });
+
+        dom.deselectAllColsBtn.addEventListener('click', () => {
+            appState.selectedColIndices = [];
+            renderColumnsSelector();
+            renderPreviewTable();
+            recalculateSplit();
+        });
+
+        dom.hideExcludedInPreviewCheck.addEventListener('change', (e) => {
+            appState.hideExcludedInPreview = e.target.checked;
+            renderPreviewTable();
+        });
+
+        // Renderizza l'anteprima delle prime 15 righe evidenziando o nascondendo le colonne escluse
+        function renderPreviewTable() {
+            const rows = getEffectiveTableRows();
+            dom.previewTableHead.innerHTML = '';
+            dom.previewTableBody.innerHTML = '';
+
+            if (!rows || rows.length === 0) {
+                dom.previewTableBody.innerHTML = '<tr><td class="p-4 text-center text-slate-400">Nessun dato presente in questo foglio.</td></tr>';
+                return;
+            }
+
+            const maxCols = appState.totalCols;
+            const hasHeader = appState.keepHeader;
+            const selectedSet = new Set(appState.selectedColIndices);
+            const rowNumberOffset = hasHeader ? appState.headerRowIndex : 0;
+
+            const headRow = document.createElement('tr');
+            const thIndex = document.createElement('th');
+            thIndex.className = 'px-3 py-2.5 text-slate-400 font-mono text-xs w-12 bg-slate-100';
+            thIndex.textContent = '#';
+            headRow.appendChild(thIndex);
+
+            for (let c = 0; c < maxCols; c++) {
+                const isSelected = selectedSet.has(c);
+                if (!isSelected && appState.hideExcludedInPreview) continue;
+
+                const th = document.createElement('th');
+                const colLetter = getExcelColumnLetter(c);
+                const labelText = hasHeader
+                    ? (rows[0][c] !== undefined && rows[0][c] !== '' ? rows[0][c] : `Colonna ${colLetter}`)
+                    : `Colonna ${colLetter}`;
+
+                th.className = isSelected
+                    ? 'px-3.5 py-2.5 whitespace-nowrap'
+                    : 'px-3.5 py-2.5 whitespace-nowrap bg-red-50/70 text-slate-400 line-through';
+
+                th.innerHTML = `<span class="inline-block mr-1.5 px-1 py-0.2 rounded text-[10px] font-mono ${
+                    isSelected ? 'bg-slate-200 text-slate-700' : 'bg-red-100 text-red-500'
+                }">${colLetter}</span>${labelText}`;
+                headRow.appendChild(th);
+            }
+            dom.previewTableHead.appendChild(headRow);
+
+            const startIdx = hasHeader ? 1 : 0;
+            const previewLimit = Math.min(rows.length, startIdx + 15);
+
+            for (let r = startIdx; r < previewLimit; r++) {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50 transition-colors';
+
+                const tdNum = document.createElement('td');
+                tdNum.className = 'px-3 py-2 font-mono text-xs text-slate-400 bg-slate-50/50';
+                tdNum.textContent = r + rowNumberOffset + 1;
+                tr.appendChild(tdNum);
+
+                for (let c = 0; c < maxCols; c++) {
+                    const isSelected = selectedSet.has(c);
+                    if (!isSelected && appState.hideExcludedInPreview) continue;
+
+                    const td = document.createElement('td');
+                    td.className = isSelected
+                        ? 'px-3.5 py-2 whitespace-nowrap max-w-xs truncate'
+                        : 'px-3.5 py-2 whitespace-nowrap max-w-xs truncate bg-red-50/40 text-slate-300 line-through';
+                    td.textContent = rows[r][c] !== undefined ? rows[r][c] : '';
+                    tr.appendChild(td);
+                }
+                dom.previewTableBody.appendChild(tr);
+            }
+        }
+
+        // Utility: estrae da una riga solo le celle delle colonne selezionate
+        function filterRowBySelectedColumns(row, selectedIndices) {
+            return selectedIndices.map(colIdx => (row[colIdx] !== undefined ? row[colIdx] : ''));
+        }
+
+        // Popola un foglio ExcelJS con stile Tabella, intestazioni ripetute, larghezze adattive e impaginazione A4
+        function buildStyledExcelWorksheet(workbook, sheetName, chunkData, colProfiles) {
+            const ws = workbook.addWorksheet(sheetName, {
+                pageSetup: {
+                    paperSize: 9, // A4
+                    orientation: appState.printOrientation,
+                    fitToPage: true,
+                    fitToWidth: 1,
+                    fitToHeight: 0,
+                    horizontalCentered: true,
+                    margins: {
+                        left: 0.3,
+                        right: 0.3,
+                        top: 0.4,
+                        bottom: 0.4,
+                        header: 0.2,
+                        footer: 0.2
+                    }
+                },
+                views: appState.keepHeader ? [{ state: 'frozen', ySplit: 1 }] : []
+            });
+
+            ws.columns = colProfiles.map(prof => ({
+                width: prof.width
+            }));
+
+            const hasHeader = appState.keepHeader && chunkData.length > 0;
+            if (hasHeader) {
+                ws.pageSetup.printTitlesRow = '1:1';
+            }
+
+            const thinBorder = {
+                top: { style: 'thin', color: { argb: 'FFD1D5DB' } },
+                left: { style: 'thin', color: { argb: 'FFD1D5DB' } },
+                bottom: { style: 'thin', color: { argb: 'FFD1D5DB' } },
+                right: { style: 'thin', color: { argb: 'FFD1D5DB' } }
+            };
+
+            chunkData.forEach((rowValues, rowIndex) => {
+                const excelRow = ws.addRow(rowValues);
+                const isHeaderRow = hasHeader && rowIndex === 0;
+
+                if (isHeaderRow) {
+                    excelRow.height = 24;
+                    excelRow.eachCell({ includeEmpty: true }, (cell) => {
+                        cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
+                        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E293B' } };
+                        cell.alignment = {
+                            vertical: 'middle',
+                            horizontal: 'left',
+                            wrapText: false
+                        };
+                        cell.border = thinBorder;
+                    });
+                } else {
+                    const visualLines = estimateRowVisualLines(rowValues, colProfiles);
+                    excelRow.height = appState.smartTableLayout ? Math.max(18, Math.round((visualLines * 14 + 4) * 10) / 10) : 18;
+
+                    const isZebra = appState.smartTableLayout && (rowIndex % 2 === 0);
+                    excelRow.eachCell({ includeEmpty: true }, (cell, colNumber) => {
+                        const prof = colProfiles[colNumber - 1];
+                        const isNumCol = prof && prof.isNumeric;
+                        const cellText = cell.value !== null && cell.value !== undefined ? String(cell.value).trim() : '';
+                        const needsWrap = appState.smartTableLayout && (!isNumCol || cellText.length > (prof.width - 1));
+
+                        cell.font = { name: 'Calibri', size: 9.5, color: { argb: 'FF111827' } };
+                        if (isZebra) {
+                            cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } };
+                        }
+                        cell.alignment = {
+                            vertical: 'middle',
+                            horizontal: isNumCol ? 'right' : 'left',
+                            wrapText: needsWrap
+                        };
+                        if (appState.smartTableLayout) {
+                            cell.border = thinBorder;
+                        }
+                    });
+                }
+            });
+
+            if (hasHeader && appState.smartTableLayout && colProfiles.length > 0) {
+                const lastColLetter = getExcelColumnLetter(colProfiles.length - 1);
+                ws.autoFilter = `A1:${lastColLetter}${chunkData.length}`;
+            }
+
+            return ws;
+        }
+
+        // Genera un PDF A4 formattato a tabella con colonne adattive, intestazioni ripetute e numeri di pagina
+        function buildStyledPdfBlob(chunkData, colProfiles) {
             const { jsPDF } = window.jspdf;
-            const doc = new jsPDF({ orientation: "landscape", format: "a4" });
-            
-            // Impostazione Margini e Autofit delle colonne
+            const orientation = appState.printOrientation === 'portrait' ? 'portrait' : 'landscape';
+            const doc = new jsPDF({
+                orientation: orientation,
+                unit: 'mm',
+                format: 'a4'
+            });
+
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const pageHeight = doc.internal.pageSize.getHeight();
+            const marginX = 9;
+            const usableWidth = pageWidth - marginX * 2;
+
+            const wideCols = colProfiles.filter(p => p.isWideText);
+            const colWidthsMm = colProfiles.map(p => {
+                if (p.isWideText) return 0;
+                return Math.max(15, Math.min(p.width * 1.95, usableWidth * 0.35));
+            });
+
+            const fixedSumMm = colWidthsMm.reduce((acc, w) => acc + w, 0);
+            if (wideCols.length > 0) {
+                const remainingMm = Math.max(40 * wideCols.length, usableWidth - fixedSumMm);
+                const eachWideMm = remainingMm / wideCols.length;
+                colProfiles.forEach((p, idx) => {
+                    if (p.isWideText) colWidthsMm[idx] = eachWideMm;
+                });
+            }
+
+            const totalMm = colWidthsMm.reduce((acc, w) => acc + w, 0);
+            if (totalMm > 0) {
+                const scale = usableWidth / totalMm;
+                for (let i = 0; i < colWidthsMm.length; i++) {
+                    colWidthsMm[i] = Math.round(colWidthsMm[i] * scale * 10) / 10;
+                }
+            }
+
+            const hasHeader = appState.keepHeader && chunkData.length > 0;
+            const headRows = hasHeader
+                ? [chunkData[0].map(v => (v !== null && v !== undefined ? String(v) : ''))]
+                : [];
+            const bodyRows = (hasHeader ? chunkData.slice(1) : chunkData)
+                .map(row => row.map(v => (v !== null && v !== undefined ? String(v) : '')));
+
+            const columnStyles = {};
+            colProfiles.forEach((p, idx) => {
+                columnStyles[idx] = {
+                    cellWidth: colWidthsMm[idx],
+                    halign: p.isNumeric ? 'right' : 'left'
+                };
+            });
+
             doc.autoTable({
-              head: [subHeaders],
-              body: chunks[idx],
-              styles: { fontSize: 8, cellPadding: 3, overflow: 'linebreak' },
-              headStyles: { fillColor: [16, 121, 63], textColor: [255, 255, 255] },
-              margin: { top: 15, bottom: 15, left: 10, right: 10 },
-              pageBreak: 'auto',
-              didDrawPage: function(data) {
-                // Numerazione Piè di Pagina A4
-                const str = "Pag. " + doc.internal.getNumberOfPages();
-                doc.setFontSize(8);
-                doc.text(str, doc.internal.pageSize.width - 20, doc.internal.pageSize.height - 10);
-              }
+                head: headRows,
+                body: bodyRows,
+                startY: 10,
+                margin: { top: 10, right: marginX, bottom: 12, left: marginX },
+                tableWidth: usableWidth,
+                showHead: 'everyPage',
+                theme: appState.smartTableLayout ? 'grid' : 'plain',
+                styles: {
+                    font: 'helvetica',
+                    fontSize: 8.5,
+                    cellPadding: 2,
+                    valign: 'middle',
+                    overflow: 'linebreak',
+                    textColor: [17, 24, 39],
+                    lineColor: [209, 213, 219],
+                    lineWidth: appState.smartTableLayout ? 0.15 : 0
+                },
+                headStyles: {
+                    fillColor: [30, 41, 59],
+                    textColor: [255, 255, 255],
+                    fontStyle: 'bold',
+                    fontSize: 9,
+                    halign: 'left',
+                    cellPadding: 2.5
+                },
+                alternateRowStyles: appState.smartTableLayout
+                    ? { fillColor: [248, 250, 252] }
+                    : {},
+                columnStyles: columnStyles
             });
 
-            const pdfBlob = doc.output('blob');
-            zip.file(`${chunkFilename}.pdf`, pdfBlob);
-            fileList.push({ name: `${chunkFilename}.pdf`, data: pdfBlob, type: 'application/pdf' });
-          }
+            const totalPdfPages = doc.internal.getNumberOfPages();
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8);
+            doc.setTextColor(100, 116, 139);
+            for (let p = 1; p <= totalPdfPages; p++) {
+                doc.setPage(p);
+                doc.text(`Pag. ${p} di ${totalPdfPages}`, pageWidth - marginX, pageHeight - 5, { align: 'right' });
+            }
+
+            return {
+                blob: doc.output('blob'),
+                realPageCount: totalPdfPages
+            };
         }
 
-        // Esporta
-        if (format === 'single_workbook_sheets') {
-          const wb = XLSX.utils.book_new();
-          chunks.forEach((chunk, cIdx) => {
-            const ws = XLSX.utils.aoa_to_sheet([subHeaders, ...chunk]);
-            XLSX.utils.book_append_sheet(wb, ws, `Parte_${cIdx + 1}`);
-          });
-          const excelBuffer = XLSX.write(wb, {bookType: 'xlsx', type: 'array'});
-          const blob = new Blob([excelBuffer], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
-          triggerDownload(blob, `${baseName}_suddiviso.xlsx`);
-        } else {
-          // ZIP o singolo download
-          if (chunks.length === 1) {
-            const single = fileList[0];
-            const blob = new Blob([single.data], {type: single.type});
-            triggerDownload(blob, single.name);
-          } else {
-            const content = await zip.generateAsync({type: "blob"});
-            triggerDownload(content, `${baseName}_splittato.zip`);
-            
-            // Mostra download individuali
-            dom.downloadSection.style.display = 'block';
-            fileList.forEach(file => {
-              const div = document.createElement('div');
-              div.className = 'download-item';
-              const b = new Blob([file.data], {type: file.type});
-              const url = URL.createObjectURL(b);
-              div.innerHTML = `
-                <span>📄 ${file.name}</span>
-                <a href="${url}" download="${file.name}">Scarica</a>
-              `;
-              dom.individualDownloads.appendChild(div);
+        // Generazione ed Esportazione effettiva
+        dom.generateBtn.addEventListener('click', async () => {
+            if (appState.selectedColIndices.length === 0) {
+                showToast('Seleziona almeno una colonna prima di esportare.', 'error');
+                return;
+            }
+
+            const chunks = computeChunks();
+            if (chunks.length === 0) {
+                showToast('Nessun dato da dividere.', 'error');
+                return;
+            }
+
+            dom.generateBtn.disabled = true;
+            dom.generateBtnText.textContent = 'Impaginazione e generazione in corso...';
+
+            await new Promise(r => setTimeout(r, 50));
+
+            try {
+                const prefix = (dom.prefixInput.value || 'documento_parte').trim().replace(/[\\/:*?"<>|]/g, '_');
+                const format = appState.outputFormat;
+                const selectedIndices = [...appState.selectedColIndices].sort((a, b) => a - b);
+                const effectiveRows = getEffectiveTableRows();
+                const fullFilteredRows = effectiveRows.map(r => filterRowBySelectedColumns(r, selectedIndices));
+                const colProfiles = analyzeColumnsProfile(fullFilteredRows);
+
+                const hasHeader = appState.keepHeader && fullFilteredRows.length > 1;
+                const visualCapacityPerPage = Math.max(1, parseInt(appState.rowsPerPrintPage, 10) || 34);
+                const effectivePageCapacity = hasHeader ? Math.max(1, visualCapacityPerPage - 1.5) : visualCapacityPerPage;
+
+                const countChunkPrintPages = (chunkData) => {
+                    const cData = hasHeader ? chunkData.slice(1) : chunkData;
+                    const cLines = cData.reduce((acc, r) => acc + estimateRowVisualLines(r, colProfiles), 0);
+                    return Math.max(1, Math.ceil(cLines / effectivePageCapacity));
+                };
+
+                if (format === 'single_workbook_sheets') {
+                    const outWb = new ExcelJS.Workbook();
+                    chunks.forEach((chunkData, idx) => {
+                        const sheetTitle = `Parte_${idx + 1}`.slice(0, 31);
+                        buildStyledExcelWorksheet(outWb, sheetTitle, chunkData, colProfiles);
+                    });
+                    const buffer = await outWb.xlsx.writeBuffer();
+                    const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+                    triggerDownload(blob, `${prefix}_multifoglio.xlsx`);
+                    dom.generatedFilesSection.classList.add('hidden');
+                    showToast(`Excel multi-foglio (${chunks.length} fogli) generato!`, 'success');
+                } else {
+                    const zip = new JSZip();
+                    appState.generatedFiles = [];
+                    const isCsv = format === 'multi_csv';
+                    const isPdf = format === 'multi_pdf';
+                    const ext = isPdf ? 'pdf' : (isCsv ? 'csv' : 'xlsx');
+
+                    for (let idx = 0; idx < chunks.length; idx++) {
+                        const chunkData = chunks[idx];
+                        const fileName = `${prefix}_${idx + 1}.${ext}`;
+                        let fileBlob;
+                        let pagesCount = countChunkPrintPages(chunkData);
+
+                        if (isCsv) {
+                            const ws = XLSX.utils.aoa_to_sheet(chunkData);
+                            const csvText = XLSX.utils.sheet_to_csv(ws, { FS: ';' });
+                            fileBlob = new Blob(['\uFEFF' + csvText], { type: 'text/csv;charset=utf-8;' });
+                        } else if (isPdf) {
+                            const pdfResult = buildStyledPdfBlob(chunkData, colProfiles);
+                            fileBlob = pdfResult.blob;
+                            pagesCount = pdfResult.realPageCount;
+                        } else {
+                            const wb = new ExcelJS.Workbook();
+                            buildStyledExcelWorksheet(wb, 'Dati', chunkData, colProfiles);
+                            const buffer = await wb.xlsx.writeBuffer();
+                            fileBlob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+                        }
+
+                        const dataRowsCount = appState.keepHeader && chunkData.length > 1 ? chunkData.length - 1 : chunkData.length;
+                        zip.file(fileName, fileBlob);
+                        appState.generatedFiles.push({
+                            name: fileName,
+                            blob: fileBlob,
+                            rowsCount: dataRowsCount,
+                            pagesCount: pagesCount
+                        });
+                    }
+
+                    if (appState.generatedFiles.length === 1) {
+                        triggerDownload(appState.generatedFiles[0].blob, appState.generatedFiles[0].name);
+                        showToast('File scaricato!', 'success');
+                    } else {
+                        const zipBlob = await zip.generateAsync({ type: 'blob' });
+                        appState.lastZipBlob = zipBlob;
+                        triggerDownload(zipBlob, `${prefix}_tutti_${chunks.length}_file.zip`);
+                        renderIndividualFilesList();
+                        showToast(`Archivio ZIP con ${chunks.length} blocchi di stampa generato!`, 'success');
+                    }
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Si è verificato un errore durante la generazione.', 'error');
+            } finally {
+                dom.generateBtn.disabled = false;
+                recalculateSplit();
+            }
+        });
+
+        // Mostra le card per scaricare anche i singoli file uno per uno
+        function renderIndividualFilesList() {
+            dom.generatedFilesSection.classList.remove('hidden');
+            dom.individualFilesGrid.innerHTML = '';
+
+            appState.generatedFiles.forEach((fileObj) => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 text-left transition-all group';
+                card.innerHTML = `
+                    <div class="min-w-0 pr-2">
+                        <div class="text-xs font-semibold text-slate-800 truncate group-hover:text-brand-700">${fileObj.name}</div>
+                        <div class="text-[11px] text-slate-500">${fileObj.pagesCount} pag. stampa (${fileObj.rowsCount} righe)</div>
+                    </div>
+                    <span class="p-1.5 rounded-lg bg-slate-100 group-hover:bg-brand-600 group-hover:text-white text-slate-600 transition-colors shrink-0">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    </span>
+                `;
+                card.addEventListener('click', () => triggerDownload(fileObj.blob, fileObj.name));
+                dom.individualFilesGrid.appendChild(card);
             });
-          }
+            lucide.createIcons();
         }
-        showToast("Esportazione completata con successo!");
-      } catch (err) {
-        showToast("Errore durante l'esportazione", "error");
-        console.error(err);
-      } finally {
-        dom.generateBtn.disabled = false;
-        dom.generateBtn.innerHTML = '🚀 Genera ed Esporta';
-      }
-    });
 
-    function triggerDownload(blob, filename) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-  </script>
+        dom.reDownloadZipBtn.addEventListener('click', () => {
+            if (appState.lastZipBlob) {
+                const prefix = (dom.prefixInput.value || 'documento_parte').trim();
+                triggerDownload(appState.lastZipBlob, `${prefix}_tutti_${appState.generatedFiles.length}_file.zip`);
+            }
+        });
+
+        // Utility per avviare il download di un Blob nel browser
+        function triggerDownload(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        // Sistema di notifiche Toast (sostituisce alert)
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            const isError = type === 'error';
+            const isSuccess = type === 'success';
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${
+                isError
+                    ? 'bg-red-50 border-red-200 text-red-800'
+                    : isSuccess
+                        ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                        : 'bg-slate-800 border-slate-700 text-white'
+            }`;
+
+            const iconName = isError ? 'alert-circle' : isSuccess ? 'check-circle-2' : 'info';
+            toast.innerHTML = `
+                <i data-lucide="${iconName}" class="w-4 h-4 shrink-0"></i>
+                <span class="flex-1">${message}</span>
+            `;
+
+            dom.toastContainer.appendChild(toast);
+            lucide.createIcons({ nodes: [toast] });
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
 </body>
 </html>
